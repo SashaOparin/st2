@@ -22,7 +22,7 @@ MAX_BODY = 16 * 1024
 MAX_ROWS = 200
 
 ALLOWED_PLATFORMS = {"pc", "android", "ios"}
-ALLOWED_RANKS = {"novice", "player", "veteran", "pro"}
+ALLOWED_RANKS = {"bronze", "silver", "gold", "phoenix", "ranger", "champion", "master", "elite", "legend"}
 ALLOWED_STYLES = {"sniper", "rgg", "tank", "team"}
 ALLOWED_MIC = {"yes", "no", "text"}
 

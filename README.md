@@ -49,7 +49,7 @@ git push origin main
 {
   "nick": "Пример",
   "platform": "pc",
-  "rank": "player",
+  "rank": "bronze",
   "region": "Москва, MSK+3",
   "styles": ["sniper", "rgg"],
   "mic": "yes",

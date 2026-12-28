@@ -5,7 +5,17 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const PLATFORM_LABEL = { pc: 'PC', android: 'Android', ios: 'iOS' };
-  const RANK_LABEL = { novice: 'Новичок', player: 'Игрок', veteran: 'Ветерано', pro: 'Про' };
+  const RANK_LABEL = {
+    bronze: 'Bronze',
+    silver: 'Silver',
+    gold: 'Gold',
+    phoenix: 'Phoenix',
+    ranger: 'Ranger',
+    champion: 'Champion',
+    master: 'Master',
+    elite: 'Elite',
+    legend: 'Legend'
+  };
   const STYLE_LABEL = { sniper: 'Снайпер', rgg: 'Рэгдолл', tank: 'Танк', team: 'Командный игрок' };
   const MIC_LABEL = { yes: 'Микрофон', no: 'Без микрофона', text: 'Только текст' };
 
@@ -406,7 +416,7 @@
       form.reset();
       setPlatform('pc');
       setMic('yes');
-      form.elements.rank.value = 'player';
+      form.elements.rank.value = 'bronze';
       form.elements.note.value = '';
       updateNoteCount();
 
