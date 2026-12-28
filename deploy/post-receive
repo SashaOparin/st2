@@ -28,4 +28,10 @@ while read -r oldrev newrev refname; do
   systemctl restart st2-squad
 
   echo "[st2-squad] deployed"
+
+  if git push github main; then
+    echo "[st2-squad] github mirrored"
+  else
+    echo "[st2-squad] github mirror failed" >&2
+  fi
 done
