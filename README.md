@@ -51,15 +51,15 @@ git push origin main
   "platform": "pc",
   "rank": "bronze",
   "region": "Москва, MSK+3",
-  "styles": ["sniper", "rgg"],
   "mic": "yes",
   "contact": "@example",
   "note": "Ищу команду",
+  "screenshot": "data:image/jpeg;base64,...",
   "website": ""
 }
 ```
 
-Поля `platform`, `rank`, `mic` и `styles` принимают значения из whitelist. Есть валидация длины, honeypot и rate limit (10 записей в минуту с IP).
+Поля `platform`, `rank` и `mic` принимают значения из whitelist. `screenshot` — обязательный data URL JPG/PNG/WebP. Есть валидация длины, honeypot и rate limit (10 записей в минуту с IP).
 
 ## Важно
 

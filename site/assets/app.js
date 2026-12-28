@@ -16,7 +16,6 @@
     elite: 'Elite',
     legend: 'Legend'
   };
-  const STYLE_LABEL = { sniper: 'Снайпер', rgg: 'Рэгдолл', tank: 'Танк', team: 'Командный игрок' };
   const MIC_LABEL = { yes: 'Микрофон', no: 'Без микрофона', text: 'Только текст' };
 
   const form = $('#squadForm');
@@ -24,6 +23,9 @@
   const micValue = $('#micValue');
   const note = $('#note');
   const noteCount = $('#noteCount');
+  const screenshotInput = form.elements.screenshot;
+  const screenshotPreview = $('#shotPreview');
+  let screenshotData = '';
   const submitBtn = $('#submitBtn');
   const formStatus = $('#formStatus');
   const cards = $('#cards');
@@ -140,17 +142,6 @@
     nick.textContent = player.nick;
     card.appendChild(nick);
 
-    const tags = document.createElement('div');
-    tags.className = 'tags';
-    const styles = Array.isArray(player.styles) && player.styles.length ? player.styles : ['team'];
-    styles.forEach((style) => {
-      const tag = document.createElement('span');
-      tag.className = 'tag';
-      tag.textContent = STYLE_LABEL[style] || style;
-      tags.appendChild(tag);
-    });
-    card.appendChild(tags);
-
     const meta = document.createElement('div');
     meta.className = 'meta';
 
@@ -169,6 +160,21 @@
       noteText.className = 'card-note';
       noteText.textContent = player.note;
       card.appendChild(noteText);
+    }
+
+    if (player.screenshot) {
+      const shotWrap = document.createElement('div');
+      shotWrap.className = 'card-shot-wrap';
+      const shotLabel = document.createElement('div');
+      shotLabel.className = 'card-shot-label';
+      shotLabel.textContent = 'Скриншот профиля';
+      const shot = document.createElement('img');
+      shot.className = 'card-shot';
+      shot.src = player.screenshot;
+      shot.alt = `Скриншот профиля ${player.nick}`;
+      shot.loading = 'lazy';
+      shotWrap.append(shotLabel, shot);
+      card.appendChild(shotWrap);
     }
 
     const actions = document.createElement('div');
@@ -229,8 +235,7 @@
         player.note,
         PLATFORM_LABEL[player.platform] || '',
         RANK_LABEL[player.rank] || '',
-        MIC_LABEL[player.mic] || '',
-        ...(player.styles || []).map((style) => STYLE_LABEL[style] || style)
+        MIC_LABEL[player.mic] || ''
       ]
         .join(' ')
         .toLowerCase();
@@ -333,6 +338,66 @@
 
   note.addEventListener('input', updateNoteCount);
 
+  function compressScreenshot(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxSide = 1600;
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const width = Math.max(1, Math.round(img.naturalWidth * scale));
+        const height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0b0f12';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        if (dataUrl.length > 2.5 * 1024 * 1024) {
+          reject(new Error('too-large'));
+          return;
+        }
+        resolve(dataUrl);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('image'));
+      };
+      img.src = url;
+    });
+  }
+
+  screenshotInput.addEventListener('change', async () => {
+    const file = screenshotInput.files && screenshotInput.files[0];
+    screenshotData = '';
+    if (screenshotPreview) {
+      screenshotPreview.removeAttribute('src');
+      screenshotPreview.hidden = true;
+    }
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
+      setError('screenshot', 'Формат JPG, PNG или WebP');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('screenshot', 'Файл больше 10 МБ');
+      return;
+    }
+    try {
+      screenshotData = await compressScreenshot(file);
+      if (screenshotPreview) {
+        screenshotPreview.src = screenshotData;
+        screenshotPreview.hidden = false;
+      }
+      setError('screenshot', '');
+    } catch (error) {
+      setError('screenshot', 'Не удалось прочитать картинку');
+    }
+  });
+
   search.addEventListener('input', (event) => {
     state.query = event.target.value;
     render();
@@ -359,10 +424,10 @@
       platform: platformValue.value,
       rank: form.elements.rank.value,
       region: form.elements.region.value.trim(),
-      styles: $$('input[name="styles"]:checked', form).map((field) => field.value),
       mic: micValue.value,
       contact: form.elements.contact.value.trim(),
       note: form.elements.note.value.trim(),
+      screenshot: screenshotData,
       website: form.elements.website.value
     };
 
@@ -380,8 +445,8 @@
       setError('contact', 'Контакт должен быть от 3 до 120 символов');
       valid = false;
     }
-    if (!data.styles.length) {
-      formStatus.textContent = 'Выбери хотя бы один стиль игры.';
+    if (!screenshotData) {
+      setError('screenshot', 'Добавь скриншот профиля');
       valid = false;
     }
 
@@ -419,6 +484,11 @@
       form.elements.rank.value = 'bronze';
       form.elements.note.value = '';
       updateNoteCount();
+      screenshotData = '';
+      if (screenshotPreview) {
+        screenshotPreview.removeAttribute('src');
+        screenshotPreview.hidden = true;
+      }
 
       search.value = '';
       filterPlatform.value = 'all';

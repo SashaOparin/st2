@@ -18,8 +18,10 @@ from urllib.parse import urlparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "players.db")
-MAX_BODY = 16 * 1024
+MAX_BODY = 3 * 1024 * 1024
+MAX_SCREENSHOT = 2.5 * 1024 * 1024
 MAX_ROWS = 200
+SCREENSHOT_RE = re.compile(r"^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$")
 
 ALLOWED_PLATFORMS = {"pc", "android", "ios"}
 ALLOWED_RANKS = {"bronze", "silver", "gold", "phoenix", "ranger", "champion", "master", "elite", "legend"}
@@ -56,10 +58,14 @@ def init_db():
                 mic TEXT NOT NULL,
                 contact TEXT NOT NULL,
                 note TEXT NOT NULL DEFAULT '',
+                screenshot TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL
             )
             """
         )
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(players)")}
+        if "screenshot" not in columns:
+            conn.execute("ALTER TABLE players ADD COLUMN screenshot TEXT NOT NULL DEFAULT ''")
         conn.commit()
     finally:
         conn.close()
@@ -100,6 +106,7 @@ def serialize(row):
         "mic": row["mic"],
         "contact": row["contact"],
         "note": row["note"],
+        "screenshot": row["screenshot"] or "",
         "created_at": row["created_at"],
     }
 
@@ -217,7 +224,8 @@ class Handler(BaseHTTPRequestHandler):
         platform = data.get("platform")
         rank = data.get("rank")
         mic = data.get("mic")
-        styles = data.get("styles")
+        styles = data.get("styles", [])
+        screenshot = data.get("screenshot", "")
 
         region_raw = data.get("region", "")
         note_raw = data.get("note", "")
@@ -245,7 +253,11 @@ class Handler(BaseHTTPRequestHandler):
             errors.append("Недопустимый ранг")
         if mic not in ALLOWED_MIC:
             errors.append("Недопустимый режим микрофона")
-        if not isinstance(styles, list) or not styles or len(styles) > 4:
+        if not isinstance(screenshot, str) or not SCREENSHOT_RE.fullmatch(screenshot):
+            errors.append("Нужен скриншот профиля (JPG/PNG/WebP)")
+        elif len(screenshot) > MAX_SCREENSHOT:
+            errors.append("Скриншот слишком большой")
+        if not isinstance(styles, list) or len(styles) > 4:
             errors.append("Выбери от 1 до 4 стилей игры")
         else:
             cleaned_styles = []
@@ -269,10 +281,10 @@ class Handler(BaseHTTPRequestHandler):
             cursor = conn.execute(
                 """
                 INSERT INTO players
-                    (nick, platform, rank, region, styles, mic, contact, note, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    (nick, platform, rank, region, styles, mic, contact, note, screenshot, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (nick, platform, rank, region, json.dumps(styles, ensure_ascii=False), mic, contact, note, created_at),
+                (nick, platform, rank, region, json.dumps(styles, ensure_ascii=False), mic, contact, note, screenshot, created_at),
             )
             conn.commit()
             player_id = cursor.lastrowid

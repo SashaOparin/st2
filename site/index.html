@@ -85,7 +85,7 @@
             <p class="eyebrow">ЗАЯВКА</p>
             <h2>СТАНЬ ПЕРВЫМ</h2>
           </div>
-          <p class="section-note">Пять полей — и ты в общей базе. Контакт оставь реальный, иначе найти не будете.</p>
+          <p class="section-note">Заполни поля — и ты в общей базе. Контакт оставь реальный, иначе найти не будете.</p>
         </div>
 
         <form class="panel form-panel" id="squadForm" novalidate>
@@ -127,16 +127,6 @@
               <input name="region" type="text" maxlength="60" placeholder="Москва, MSK+3" autocomplete="off">
             </label>
 
-            <fieldset class="field field-full">
-              <legend class="label">Стиль игры</legend>
-              <div class="chips">
-                <label class="chip"><input type="checkbox" name="styles" value="sniper"><span>Снайпер</span></label>
-                <label class="chip"><input type="checkbox" name="styles" value="rgg"><span>Рэгдолл</span></label>
-                <label class="chip"><input type="checkbox" name="styles" value="tank"><span>Танк</span></label>
-                <label class="chip"><input type="checkbox" name="styles" value="team"><span>Командный игрок</span></label>
-              </div>
-            </fieldset>
-
             <div class="field">
               <span class="label" id="micLabel">Микрофон</span>
               <div class="segmented" role="group" aria-labelledby="micLabel">
@@ -156,9 +146,17 @@
 
             <label class="field field-full">
               <span class="label">О себе <span class="muted">(до 240)</span></span>
-              <textarea name="note" id="note" rows="3" maxlength="240" placeholder="Как тебя зовут, какой стиль, во сколько играешь"></textarea>
+              <textarea name="note" id="note" rows="3" maxlength="240" placeholder="Как тебя зовут, во сколько играешь"></textarea>
               <small class="counter" id="noteCount">0/240</small>
             </label>
+
+            <div class="field field-full">
+              <label class="label" for="screenshot">Скриншот профиля <b>*</b></label>
+              <input id="screenshot" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp" required>
+              <small class="hint">Должны быть видны все звания. JPG/PNG/WebP, до 10 МБ.</small>
+              <img id="shotPreview" class="shot-preview" alt="Предпросмотр скриншота" hidden>
+              <small class="error" data-error="screenshot"></small>
+            </div>
 
             <div class="hp" aria-hidden="true">
               <label for="website">Website</label>
