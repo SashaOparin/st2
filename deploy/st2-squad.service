@@ -1,0 +1,15 @@
+[Unit]
+Description=ST2 Squad Finder API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/st2-squad
+ExecStart=/usr/bin/python3 /var/www/st2-squad/server.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

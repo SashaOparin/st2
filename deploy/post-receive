@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TARGET=/var/www/st2-squad
+BRANCH=main
+
+while read -r oldrev newrev refname; do
+  if [ "$refname" != "refs/heads/$BRANCH" ]; then
+    continue
+  fi
+
+  echo "[st2-squad] deploying $newrev"
+  mkdir -p "$TARGET"
+  git --work-tree="$TARGET" checkout -f "$BRANCH"
+
+  chown -R www-data:www-data "$TARGET"
+  find "$TARGET" -type d -exec chmod 755 {} +
+  find "$TARGET" -type f -exec chmod 644 {} +
+
+  install -m 644 "$TARGET/deploy/nginx-st2-squad.conf" /etc/nginx/sites-available/st2-squad
+  ln -sfn /etc/nginx/sites-available/st2-squad /etc/nginx/sites-enabled/st2-squad
+  nginx -t
+  systemctl reload nginx
+
+  install -m 644 "$TARGET/deploy/st2-squad.service" /etc/systemd/system/st2-squad.service
+  systemctl daemon-reload
+  systemctl enable st2-squad
+  systemctl restart st2-squad
+
+  echo "[st2-squad] deployed"
+done

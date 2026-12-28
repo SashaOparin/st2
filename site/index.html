@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="ST2 Squad Finder — ищи тимейтов для Standoff 2: PC, Android, iOS. Заполни карточку и находи игроков под свой стиль.">
+  <title>ST2 Squad Finder — ищи тимейтов в Standoff 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070a'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%239dff00' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%239dff00' text-anchor='middle'%3ES2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ST2 Squad Finder, наверх">
+        <span class="brand-mark">ST2</span>
+        <span class="brand-text">SQUAD<small>FINDER</small></span>
+      </a>
+      <nav class="nav" aria-label="Основное">
+        <a href="#form">Ищу</a>
+        <a href="#players">Игроки</a>
+        <a href="#how">Как</a>
+      </nav>
+      <a class="btn btn-sm" href="#form">Заявка</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> STANDOFF 2 · ПОИСК ТИМЕЙТОВ</p>
+          <h1 class="glitch" data-text="ИЩИ ТИМЕЙТОВ">ИЩИ ТИМЕЙТОВ</h1>
+          <p class="hero-sub">Один матч — пять человек. Здесь собираются те, кто тоже ищет общину: PC и мобилка, снайперы и рэгдолл. Заполни карточку — и тебя найдут.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#form">Заполнить карточку</a>
+            <a class="btn btn-ghost" href="#players">Смотреть игроков</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt id="statCount">—</dt><dd>в базе</dd></div>
+            <div><dt>3</dt><dd>платформы</dd></div>
+            <div><dt>24/7</dt><dd>сигнал</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="panel-top">
+            <span class="rec"><span class="rec-dot" aria-hidden="true"></span> SIGNAL</span>
+            <span>st2://squad</span>
+          </div>
+          <pre class="terminal"><code><span class="c-com">$</span> st2 --find-squad
+<span class="c-out">&gt;</span> платформа: <span class="c-green">PC / android</span>
+<span class="c-out">&gt;</span> ранг: <span class="c-cyan">платина</span>
+<span class="c-out">&gt;</span> стиль: <span class="c-pink">снайпер + рэгдолл</span>
+<span class="c-out">&gt;</span> статус: <span class="c-green">ищем общину</span>
+<span class="c-dim">&gt;</span> ожидание ответа<span class="cursor">_</code></pre>
+          <div class="signal" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="panel-foot"><span>ONLINE · 24/7</span><span>NO TLS / HTTP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>STANDOFF 2</span><i></i><span>PC</span><i></i><span>ANDROID</span><i></i><span>IOS</span><i></i><span>СНАЙПЕРЫ</span><i></i><span>РЭГДОЛЛ</span><i></i><span>МИКРОФОН</span><i></i><span>ОБЩИНА</span><i></i><span>БЕЗ СПАМА</span><i></i><span>ИДИ В МАТЧ</span><i></i>
+        <span>STANDOFF 2</span><i></i><span>PC</span><i></i><span>ANDROID</span><i></i><span>IOS</span><i></i><span>СНАЙПЕРЫ</span><i></i><span>РЭГДОЛЛ</span><i></i><span>МИКРОФОН</span><i></i><span>ОБЩИНА</span><i></i><span>БЕЗ СПАМА</span><i></i><span>ИДИ В МАТЧ</span><i></i>
+      </div>
+    </div>
+
+    <section class="section" id="form">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="index">01</span>
+          <div>
+            <p class="eyebrow">ЗАЯВКА</p>
+            <h2>СТАНЬ ПЕРВЫМ</h2>
+          </div>
+          <p class="section-note">Пять полей — и ты в общей базе. Контакт оставь реальный, иначе найти не будете.</p>
+        </div>
+
+        <form class="panel form-panel" id="squadForm" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="label">Ник <b>*</b></span>
+              <input name="nick" type="text" maxlength="24" placeholder="ник в игре" autocomplete="off" required>
+              <small class="error" data-error="nick"></small>
+            </label>
+
+            <div class="field">
+              <span class="label" id="platformLabel">Платформа <b>*</b></span>
+              <div class="segmented" role="group" aria-labelledby="platformLabel">
+                <button type="button" data-platform="pc" aria-pressed="true">PC</button>
+                <button type="button" data-platform="android" aria-pressed="false">Android</button>
+                <button type="button" data-platform="ios" aria-pressed="false">iOS</button>
+              </div>
+              <input type="hidden" name="platform" id="platformValue" value="pc">
+              <small class="error" data-error="platform"></small>
+            </div>
+
+            <label class="field">
+              <span class="label">Ранг</span>
+              <select name="rank">
+                <option value="novice">Новичок</option>
+                <option value="player" selected>Игрок</option>
+                <option value="veteran">Ветерано</option>
+                <option value="pro">Про</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Регион / время</span>
+              <input name="region" type="text" maxlength="60" placeholder="Москва, MSK+3" autocomplete="off">
+            </label>
+
+            <fieldset class="field field-full">
+              <legend class="label">Стиль игры</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="styles" value="sniper"><span>Снайпер</span></label>
+                <label class="chip"><input type="checkbox" name="styles" value="rgg"><span>Рэгдолл</span></label>
+                <label class="chip"><input type="checkbox" name="styles" value="tank"><span>Танк</span></label>
+                <label class="chip"><input type="checkbox" name="styles" value="team"><span>Командный игрок</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <span class="label" id="micLabel">Микрофон</span>
+              <div class="segmented" role="group" aria-labelledby="micLabel">
+                <button type="button" data-mic="yes" aria-pressed="true">Да</button>
+                <button type="button" data-mic="no" aria-pressed="false">Нет</button>
+                <button type="button" data-mic="text" aria-pressed="false">Только текст</button>
+              </div>
+              <input type="hidden" name="mic" id="micValue" value="yes">
+            </div>
+
+            <label class="field">
+              <span class="label">Контакт <b>*</b></span>
+              <input name="contact" type="text" maxlength="120" placeholder="@telegram или discord" autocomplete="off" required>
+              <small class="hint">Telegram или Discord. Видно всем, кто открыл сайт.</small>
+              <small class="error" data-error="contact"></small>
+            </label>
+
+            <label class="field field-full">
+              <span class="label">О себе <span class="muted">(до 240)</span></span>
+              <textarea name="note" id="note" rows="3" maxlength="240" placeholder="Как тебя зовут, какой стиль, во сколько играешь"></textarea>
+              <small class="counter" id="noteCount">0/240</small>
+            </label>
+
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-block" type="submit" id="submitBtn">Опубликовать карточку</button>
+            <p class="fine">Без паролей и личных данных. Контакт виден всем.</p>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="players">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="index">02</span>
+          <div>
+            <p class="eyebrow">БАЗА</p>
+            <h2>КОМАНДА УЖЕ ЕСТЬ</h2>
+          </div>
+          <p class="section-note">Те, кто уже зайшёл. Фильтруй по платформе и ищи ник.</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search">
+            <span class="sr-only">Поиск по игрокам</span>
+            <input id="search" type="search" placeholder="Ник или контакт">
+          </label>
+          <label class="select-field">
+            <span>Платформа</span>
+            <select id="filterPlatform">
+              <option value="all">Все</option>
+              <option value="pc">PC</option>
+              <option value="android">Android</option>
+              <option value="ios">iOS</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span>Сортировка</span>
+            <select id="sortPlayers">
+              <option value="new">Новые</option>
+              <option value="nick">По нику</option>
+              <option value="platform">По платформе</option>
+            </select>
+          </label>
+          <span class="count" id="count">—</span>
+        </div>
+
+        <div class="list-status" id="listStatus" role="status" aria-live="polite"></div>
+        <div class="cards" id="cards" aria-live="polite"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>ПОКА ПУСТО</h3>
+          <p id="emptyText">База пуста. Заполни первую карточку — и станешь началом.</p>
+          <a class="btn btn-sm" href="#form">Создать карточку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="index">03</span>
+          <div>
+            <p class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТЬ</p>
+            <h2>ТРИ ШАГА</h2>
+          </div>
+          <p class="section-note">Без вечности. Заполни, напиши, заходи.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-n">01</span>
+            <h3>ЗАПОЛНИ</h3>
+            <p>Ник, платформа, ранг, стиль и контакт. Чем конкретнее — тем точнее матч.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-n">02</span>
+            <h3>В БАЗЕ</h3>
+            <p>Карточка появляется у всех, кто открыл страницу. Обновляй список, если нужно.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-n">03</span>
+            <h3>ПИШИ И ЗАХОДИ</h3>
+            <p>Скопируй контакт, напиши, зайди в матч. Договорись о времени до начала.</p>
+          </article>
+        </div>
+
+        <div class="rules reveal">
+          <div>
+            <span class="label">ПРАВИЛА</span>
+            <ul>
+              <li>Без спама и повторов.</li>
+              <li>Не пуши чужой контакт.</li>
+              <li>Уважай стиль и время игрока.</li>
+            </ul>
+          </div>
+          <p class="fine">Сайт без TLS. Не отправляй пароли и личные данные — контакт оставляй только игровой.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <span class="brand-mark small">ST2</span>
+        <p>Squad finder для Standoff 2. Сделано для команды.</p>
+      </div>
+      <p class="fine">HTTP без TLS: пароли и личные данные не отправляй.<br>Сервер: 77.232.142.123 · <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

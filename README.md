@@ -1,0 +1,65 @@
+# ST2 Squad Finder
+
+Сайт для поиска тимейтов в Standoff 2: статика, маленький JSON API и SQLite. Без фреймворков и сборки.
+
+## Что внутри
+
+- `site/` — HTML, CSS и JS интерфейса.
+- `server.py` — API: `GET /api/players`, `POST /api/players`. Работает на `127.0.0.1:8091`.
+- `dev_server.py` — локальный превью: сайт на `http://127.0.0.1:8000`, API на `8091`.
+- `deploy/nginx-st2-squad.conf` — отдельный HTTP-vhost на порту 8090.
+- `deploy/st2-squad.service` — systemd-сервис для API.
+- `deploy/post-receive` — хук push-to-deploy.
+
+## Локальный запуск
+
+```bash
+python dev_server.py
+```
+
+Открой `http://127.0.0.1:8000`. Сервис сам поднимет API на `8091` и создаст `dev-players.db`.
+
+## Деплой
+
+Remote — bare-репозиторий на сервере с push-to-deploy:
+
+```bash
+git push origin main
+```
+
+Хук `deploy/post-receive` делает:
+
+1. checkout кода в `/var/www/st2-squad`;
+2. ставит nginx-конфиг и включает vhost;
+3. ставит systemd-unit и перезапускает `st2-squad`;
+4. база `/var/www/st2-squad/players.db` остаётся на сервере и не попадает в git.
+
+Сайт: `http://77.232.142.123:8090/`
+
+Порт 8090, потому что 80 уже занят геометрической шпаргалкой. TLS нет — это осознанно, по просьбе.
+
+## API
+
+`GET /api/players` — последние 200 карточек, сортировка по новым.
+
+`POST /api/players` — JSON:
+
+```json
+{
+  "nick": "Пример",
+  "platform": "pc",
+  "rank": "player",
+  "region": "Москва, MSK+3",
+  "styles": ["sniper", "rgg"],
+  "mic": "yes",
+  "contact": "@example",
+  "note": "Ищу команду",
+  "website": ""
+}
+```
+
+Поля `platform`, `rank`, `mic` и `styles` принимают значения из whitelist. Есть валидация длины, honeypot и rate limit (10 записей в минуту с IP).
+
+## Важно
+
+Сайт работает по HTTP без сертификата. Не отправляй пароли и личные данные. Контакт из карточки виден всем, кто открыл сайт.

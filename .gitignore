@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+players.db
+players.db-wal
+players.db-shm
+dev-players.db
+dev-players.db-wal
+dev-players.db-shm
+.venv/
+.DS_Store
