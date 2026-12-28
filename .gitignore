@@ -8,3 +8,5 @@ dev-players.db-wal
 dev-players.db-shm
 .venv/
 .DS_Store
+
+/st2/
