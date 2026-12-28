@@ -288,7 +288,7 @@
     render();
 
     try {
-      const response = await fetch('/api/players', {
+      const response = await fetch('api/players', {
         headers: { Accept: 'application/json' },
         cache: 'no-store'
       });
@@ -385,7 +385,7 @@
     submitBtn.textContent = 'Отправляю...';
 
     try {
-      const response = await fetch('/api/players', {
+      const response = await fetch('api/players', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data)
